@@ -1,0 +1,265 @@
+[2026-03-11 03:44:47] [INFO] Created default HEARTBEAT.md template
+[2026-03-11 03:46:16] [INFO] Resolved channel: , chatID:  (from lastChannel: )
+[2026-03-11 03:46:16] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 404
+  Body:   [{
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-exp is not found for API version v1main, or is not supp...
+[2026-03-11 03:48:17] [INFO] Resolved channel: , chatID:  (from lastChannel: )
+[2026-03-11 03:48:17] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 404
+  Body:   [{
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-exp is not found for API version v1main, or is not supp...
+[2026-03-11 03:53:15] [INFO] Resolved channel: , chatID:  (from lastChannel: )
+[2026-03-11 03:53:17] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 404
+  Body:   [{
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-exp is not found for API version v1main, or is not supp...
+[2026-03-11 03:56:17] [INFO] Resolved channel: , chatID:  (from lastChannel: )
+[2026-03-11 03:56:19] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 404
+  Body:   [{
+  "error": {
+    "code": 404,
+    "message": "models/gemini-2.0-flash-exp is not found for API version v1main, or is not supp...
+[2026-03-11 03:58:39] [INFO] Resolved channel: , chatID:  (from lastChannel: )
+[2026-03-11 03:58:39] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 429
+  Body:   [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. Fo...
+[2026-03-11 04:04:07] [INFO] Resolved channel: , chatID:  (from lastChannel: )
+[2026-03-11 04:04:08] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 429
+  Body:   [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. Fo...
+[2026-03-13 02:03:06] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-13 02:03:07] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 429
+  Body:   [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. Fo...
+[2026-03-13 02:25:10] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-13 02:29:37] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: failed to send request: Post "http://host.docker.internal:11434/v1/chat/completions": EOF
+[2026-03-13 02:33:36] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-13 02:33:40] [INFO] Heartbeat OK - silent
+[2026-03-16 07:53:32] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-16 07:53:35] [INFO] Heartbeat OK - silent
+[2026-03-16 08:23:28] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-16 08:23:31] [INFO] Heartbeat OK - silent
+[2026-03-17 01:34:25] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-17 01:34:28] [INFO] Heartbeat OK - silent
+[2026-03-17 15:46:46] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-17 15:46:50] [INFO] Heartbeat OK - silent
+[2026-03-17 16:15:09] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-17 16:15:12] [INFO] Heartbeat OK - silent
+[2026-03-18 01:29:04] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-18 01:29:07] [INFO] Heartbeat OK - silent
+[2026-03-18 01:59:02] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-18 01:59:05] [INFO] Heartbeat OK - silent
+[2026-03-18 02:29:01] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-18 02:29:04] [INFO] Heartbeat OK - silent
+[2026-03-18 02:59:01] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-18 02:59:03] [INFO] Heartbeat OK - silent
+[2026-03-18 03:28:59] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-18 03:29:02] [INFO] Heartbeat OK - silent
+[2026-03-20 09:15:41] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-20 09:15:46] [INFO] Heartbeat OK - silent
+[2026-03-20 09:19:16] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-20 09:19:17] [INFO] Heartbeat OK - silent
+[2026-03-20 10:02:34] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-20 10:02:36] [INFO] Heartbeat OK - silent
+[2026-03-22 14:26:59] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 14:27:02] [INFO] Heartbeat OK - silent
+[2026-03-22 15:08:09] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 15:08:12] [INFO] Heartbeat OK - silent
+[2026-03-22 15:11:48] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 15:11:49] [INFO] Heartbeat OK - silent
+[2026-03-22 15:41:46] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 15:41:48] [INFO] Heartbeat OK - silent
+[2026-03-22 15:53:53] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 15:53:56] [INFO] Heartbeat OK - silent
+[2026-03-22 15:55:21] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 15:55:22] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 400
+  Body:   {"error":{"message":"registry.ollama.ai/library/deepseek-r1:latest does not support tools","type":"api_error","param":null,"code...
+[2026-03-22 16:07:12] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:07:13] [INFO] Heartbeat OK - silent
+[2026-03-22 16:08:21] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:08:22] [INFO] Heartbeat OK - silent
+[2026-03-22 16:14:42] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:14:42] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 404
+  Body:   {"error":{"message":"model \"gemini-2.0-flash\" not found, try pulling it first","type":"api_error","param":null,"code":null}}
+[2026-03-22 16:20:12] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:20:12] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 429
+  Body:   [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. Fo...
+[2026-03-22 16:21:23] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:21:26] [INFO] Heartbeat OK - silent
+[2026-03-22 16:30:48] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:30:48] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 429
+  Body:   [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. Fo...
+[2026-03-22 16:31:17] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:31:19] [INFO] Heartbeat OK - silent
+[2026-03-22 16:34:45] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:34:45] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 400
+  Body:   {"error":{"message":"registry.ollama.ai/library/deepseek-coder:latest does not support tools","type":"api_error","param":null,"c...
+[2026-03-22 16:35:47] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:35:48] [INFO] Heartbeat OK - silent
+[2026-03-22 16:39:14] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:39:14] [INFO] Heartbeat OK - silent
+[2026-03-22 16:41:30] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:41:30] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 400
+  Body:   {"error":{"message":"registry.ollama.ai/library/deepseek-coder:latest does not support tools","type":"api_error","param":null,"c...
+[2026-03-22 16:43:34] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:43:34] [INFO] Heartbeat OK - silent
+[2026-03-22 16:45:45] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:45:45] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 400
+  Body:   {"error":{"message":"registry.ollama.ai/library/deepseek-coder:latest does not support tools","type":"api_error","param":null,"c...
+[2026-03-22 16:45:59] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:45:59] [INFO] Heartbeat OK - silent
+[2026-03-22 16:47:17] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:47:18] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 400
+  Body:   {"error":{"message":"registry.ollama.ai/library/deepseek-coder:latest does not support tools","type":"api_error","param":null,"c...
+[2026-03-22 16:51:24] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:51:24] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 400
+  Body:   {"error":{"message":"registry.ollama.ai/library/deepseek-coder:latest does not support tools","type":"api_error","param":null,"c...
+[2026-03-22 16:53:24] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:53:25] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 429
+  Body:   [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. Fo...
+[2026-03-22 16:53:40] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:53:40] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 429
+  Body:   [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. Fo...
+[2026-03-22 16:53:51] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:53:51] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 429
+  Body:   [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. Fo...
+[2026-03-22 16:54:24] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:54:24] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 429
+  Body:   [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. Fo...
+[2026-03-22 16:57:47] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:57:50] [INFO] Heartbeat OK - silent
+[2026-03-22 16:58:54] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:58:55] [INFO] Heartbeat OK - silent
+[2026-03-22 16:59:49] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 16:59:49] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: API request failed:
+  Status: 429
+  Body:   [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. Fo...
+[2026-03-22 17:02:32] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-22 17:02:32] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: fallback: unclassified error from ollama/deepseek-r1:latest: API request failed:
+  Status: 404
+  Body:   [{
+  "error": {
+    "code": 404,
+    "message": "models/deepseek-r1:latest is not found for API version v1main, or is not suppor...
+[2026-03-23 00:16:43] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 00:16:45] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: fallback: unclassified error from ollama/deepseek-r1:latest: API request failed:
+  Status: 404
+  Body:   [{
+  "error": {
+    "code": 404,
+    "message": "models/deepseek-r1:latest is not found for API version v1main, or is not suppor...
+[2026-03-23 00:46:43] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 00:46:43] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: fallback: unclassified error from ollama/deepseek-r1:latest: API request failed:
+  Status: 404
+  Body:   [{
+  "error": {
+    "code": 404,
+    "message": "models/deepseek-r1:latest is not found for API version v1main, or is not suppor...
+[2026-03-23 01:16:43] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 01:16:44] [ERROR] Heartbeat error: Heartbeat error: LLM call failed after retries: fallback: unclassified error from ollama/deepseek-r1:latest: API request failed:
+  Status: 404
+  Body:   [{
+  "error": {
+    "code": 404,
+    "message": "models/deepseek-r1:latest is not found for API version v1main, or is not suppor...
+[2026-03-23 01:27:28] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 01:27:30] [INFO] Heartbeat OK - silent
+[2026-03-23 01:32:18] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 01:32:44] [INFO] Heartbeat OK - silent
+[2026-03-23 01:40:30] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 01:40:34] [INFO] Heartbeat OK - silent
+[2026-03-23 01:45:42] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 01:45:43] [INFO] Heartbeat OK - silent
+[2026-03-23 01:49:09] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 01:49:10] [INFO] Heartbeat OK - silent
+[2026-03-23 01:50:43] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 01:50:43] [INFO] Heartbeat OK - silent
+[2026-03-23 01:56:44] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 01:58:21] [INFO] Heartbeat OK - silent
+[2026-03-23 02:08:42] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 02:08:45] [INFO] Heartbeat OK - silent
+[2026-03-23 02:38:40] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 02:38:41] [INFO] Heartbeat OK - silent
+[2026-03-23 02:39:02] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 02:39:03] [INFO] Heartbeat OK - silent
+[2026-03-23 02:42:06] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 02:42:08] [INFO] Heartbeat OK - silent
+[2026-03-23 02:44:05] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 02:44:08] [INFO] Heartbeat OK - silent
+[2026-03-23 02:44:27] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 02:44:28] [INFO] Heartbeat OK - silent
+[2026-03-23 02:47:40] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 02:47:56] [INFO] Heartbeat OK - silent
+[2026-03-23 06:17:39] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 06:17:42] [INFO] Heartbeat OK - silent
+[2026-03-23 06:47:35] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 06:47:38] [INFO] Heartbeat OK - silent
+[2026-03-23 07:17:31] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-23 07:17:34] [INFO] Heartbeat OK - silent
+[2026-03-24 02:18:52] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-24 02:18:56] [INFO] Heartbeat OK - silent
+[2026-03-24 03:41:42] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-24 03:41:45] [INFO] Heartbeat OK - silent
+[2026-03-24 04:16:58] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-24 04:17:01] [INFO] Heartbeat OK - silent
+[2026-03-30 03:18:19] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-30 03:18:30] [INFO] Heartbeat OK - silent
+[2026-03-30 04:15:41] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-30 04:15:44] [INFO] Heartbeat OK - silent
+[2026-03-30 04:18:43] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-30 04:18:47] [INFO] Heartbeat OK - silent
+[2026-03-30 04:48:40] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-30 04:48:42] [INFO] Heartbeat OK - silent
+[2026-03-30 04:48:58] [INFO] Resolved channel: telegram, chatID: 1229422846 (from lastChannel: telegram:1229422846)
+[2026-03-30 04:48:58] [INFO] Heartbeat OK - silent

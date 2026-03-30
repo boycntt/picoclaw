@@ -1,0 +1,98 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "id": "1",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [
+        100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python d:\\Studys\\02_AI_ML\\picoclaw\\scripts\\financial_analysis.py"
+      },
+      "id": "2",
+      "name": "Execute Command",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        350,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = JSON.parse(items[0].json.stdout);\nreturn [{ json: data }];"
+      },
+      "id": "3",
+      "name": "Parse JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [
+        600,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "-1002237902462",
+        "text": "=📊 **Bản tin Tài chính Hàng giờ**\n\n💰 **Giá hiện tại:**\n- Vàng (XAU): {{ $json[\"prices\"][\"XAUUSD\"] }}\n- EUR/USD: {{ $json[\"prices\"][\"EURUSD\"] }}\n- GBP/USD: {{ $json[\"prices\"][\"GBPUSD\"] }}\n\n🔍 **Phát hiện SMT:**\n{{ $json[\"smt\"] || \"Không phát hiện phân kỳ\" }}\n\n🌍 **Tin tức Vĩ mô:**\n{{ $json[\"macro\"].length > 0 ? $json[\"macro\"].map(m => `- ${m.title} (${m.country})`).join('\\n') : 'Không có tin tức quan trọng' }}\n\n⏰ *Cập nhật lúc: {{ $json[\"timestamp\"] }}*"
+      },
+      "id": "4",
+      "name": "Telegram Bot (Optional)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        850,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Execute Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Command": {
+      "main": [
+        [
+          {
+            "node": "Parse JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse JSON": {
+      "main": [
+        [
+          {
+            "node": "Telegram Bot (Optional)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

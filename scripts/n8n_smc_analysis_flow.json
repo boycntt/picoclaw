@@ -1,0 +1,74 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "id": "1",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [
+        100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "async function getBinanceKlines(symbol, interval = '1h', limit = 100) {\n    const data = await this.helpers.httpRequest({\n        url: `https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${interval}&limit=${limit}`,\n        method: 'GET'\n    });\n    return data.map(d => ({\n        time: d[0],\n        open: parseFloat(d[1]),\n        high: parseFloat(d[2]),\n        low: parseFloat(d[3]),\n        close: parseFloat(d[4]),\n        volume: parseFloat(d[5])\n    }));\n}\n\nfunction analyzeSMC(candles) {\n    const swings = [];\n    const window = 2;\n    for (let i = window; i < candles.length - window; i++) {\n        let isHigh = true;\n        let isLow = true;\n        for (let j = 1; j <= window; j++) {\n            if (candles[i].high < candles[i-j].high || candles[i].high < candles[i+j].high) isHigh = false;\n            if (candles[i].low > candles[i-j].low || candles[i].low > candles[i+j].low) isLow = false;\n        }\n        if (isHigh) swings.push({ type: 'High', index: i, price: candles[i].high });\n        if (isLow) swings.push({ type: 'Low', index: i, price: candles[i].low });\n    }\n\n    let trend = \"Neutral\";\n    let lastBOS = \"Không có\";\n    const lastHigh = swings.filter(s => s.type === 'High').pop();\n    const lastLow = swings.filter(s => s.type === 'Low').pop();\n    const currentPrice = candles[candles.length - 1].close;\n\n    if (lastHigh && currentPrice > lastHigh.price) {\n        lastBOS = \"Bullish BOS (Break High)\";\n        trend = \"Cấu trúc Tăng\";\n    } else if (lastLow && currentPrice < lastLow.price) {\n        lastBOS = \"Bearish BOS (Break Low)\";\n        trend = \"Cấu trúc Giảm\";\n    }\n\n    let fvg = \"Dữ liệu chuẩn\";\n    for (let i = 2; i < candles.length; i++) {\n        if (candles[i-2].high < candles[i].low) fvg = `Bullish FVG (${candles[i-2].high.toFixed(2)} - ${candles[i].low.toFixed(2)})`;\n        if (candles[i-2].low > candles[i].high) fvg = `Bearish FVG (${candles[i].high.toFixed(2)} - ${candles[i-2].low.toFixed(2)})`;\n    }\n\n    let ob = \"None\";\n    if (lastBOS.includes(\"Bullish\")) {\n        for (let i = candles.length - 2; i >= 0; i--) {\n            if (candles[i].close < candles[i].open) {\n                ob = `Bullish OB (${candles[i].low.toFixed(2)} - ${candles[i].high.toFixed(2)})`;\n                break;\n            }\n        }\n    } else if (lastBOS.includes(\"Bearish\")) {\n        for (let i = candles.length - 2; i >= 0; i--) {\n            if (candles[i].close > candles[i].open) {\n                ob = `Bearish OB (${candles[i].low.toFixed(2)} - ${candles[i].high.toFixed(2)})`;\n                break;\n            }\n        }\n    }\n\n    return { trend, lastBOS, fvg, ob };\n}\n\nconst symbols = [\"PAXGUSDT\", \"EURUSDT\", \"GBPUSDT\"];\nconst results = [];\n\nfor (const symbol of symbols) {\n    const candles = await getBinanceKlines(symbol);\n    const smc = analyzeSMC(candles);\n    results.push({\n        symbol: symbol.replace(\"USDT\", \"\"),\n        price: candles[candles.length - 1].close,\n        ...smc\n    });\n}\n\nreturn [{ json: { timestamp: new Date().toLocaleString(), report: results } }];"
+      },
+      "id": "2",
+      "name": "SMC Algorithm",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [
+        400,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "1229422846",
+        "text": "=🏦 **Báo cáo Smart Money Concept (SMC)**\n\n{{ $json[\"report\"].map(r => `💎 **${r.symbol}**\\n💰 Giá: ${r.price}\\n📈 Xu hướng: ${r.trend}\\n⚡️ BOS: ${r.lastBOS}\\n🧱 OB mới nhất: ${r.ob}\\n🌀 FVG: ${r.fvg}`).join('\\n\\n--- \\n\\n') }}\n\n⏰ *Cập nhật cấu trúc: {{ $json[\"timestamp\"] }}*"
+      },
+      "id": "3",
+      "name": "Telegram Bot (SMC)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        700,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "SMC Algorithm",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SMC Algorithm": {
+      "main": [
+        [
+          {
+            "node": "Telegram Bot (SMC)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

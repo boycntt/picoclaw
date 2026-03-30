@@ -4,16 +4,21 @@ services:
   #   docker compose -f docker/docker-compose.yml run --rm picoclaw-agent -m "Hello"
   # ─────────────────────────────────────────────
   picoclaw-agent:
-    image: docker.io/sipeed/picoclaw:latest
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
     container_name: picoclaw-agent
     profiles:
       - agent
+    environment:
+      - PICOCLAW_AGENTS_DEFAULTS_MODEL=qwen2.5-coder:7b
     # Uncomment to access host network; leave commented unless needed.
-    #extra_hosts:
-    #  - "host.docker.internal:host-gateway"
+    user: root
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./data:/root/.picoclaw
-    entrypoint: ["picoclaw", "agent"]
+    entrypoint: [ "picoclaw", "agent" ]
     stdin_open: true
     tty: true
 
@@ -22,13 +27,22 @@ services:
   #   docker compose -f docker/docker-compose.yml up picoclaw-gateway
   # ─────────────────────────────────────────────
   picoclaw-gateway:
-    image: docker.io/sipeed/picoclaw:latest
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
     container_name: picoclaw-gateway
     restart: on-failure
     profiles:
       - gateway
+    ports:
+      - "18790:18790"
+    environment:
+      - PICOCLAW_AGENTS_DEFAULTS_MODEL=qwen2.5-coder:7b
+      - PICOCLAW_LOG_LEVEL=debug
     # Uncomment to access host network; leave commented unless needed.
-    #extra_hosts:
-    #  - "host.docker.internal:host-gateway"
+    user: root
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./data:/root/.picoclaw
+      - ..:/workspace/picoclaw

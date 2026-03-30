@@ -6,6 +6,8 @@
 package providers
 
 import (
+	"crypto/rand"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"strings"
@@ -48,6 +50,18 @@ func buildCLIToolsPrompt(tools []ToolDefinition) string {
 // and ensures both are populated consistently.
 func NormalizeToolCall(tc ToolCall) ToolCall {
 	normalized := tc
+
+	// Ensure ID is not empty (required by Gemini/OpenAI)
+	if normalized.ID == "" {
+		b := make([]byte, 4)
+		rand.Read(b)
+		normalized.ID = "call_" + hex.EncodeToString(b)
+	}
+
+	// Ensure Type is populated
+	if normalized.Type == "" {
+		normalized.Type = "function"
+	}
 
 	// Ensure Name is populated from Function if not set
 	if normalized.Name == "" && normalized.Function != nil {

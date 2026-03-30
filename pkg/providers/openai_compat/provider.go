@@ -163,24 +163,59 @@ func (p *Provider) Chat(
 		}
 	}
 
-	jsonData, err := json.Marshal(requestBody)
-	if err != nil {
-		return nil, fmt.Errorf("failed to marshal request: %w", err)
+	// Execute request
+	executeCall := func(includeTools bool) (*http.Response, error) {
+		bodyMap := make(map[string]any)
+		for k, v := range requestBody {
+			bodyMap[k] = v
+		}
+		if !includeTools {
+			delete(bodyMap, "tools")
+			delete(bodyMap, "tool_choice")
+		}
+
+		jsonData, err := json.Marshal(bodyMap)
+		if err != nil {
+			return nil, fmt.Errorf("failed to marshal request: %w", err)
+		}
+
+		req, err := http.NewRequestWithContext(ctx, "POST", p.apiBase+"/chat/completions", bytes.NewReader(jsonData))
+		if err != nil {
+			return nil, fmt.Errorf("failed to create request: %w", err)
+		}
+
+		req.Header.Set("Content-Type", "application/json")
+		if p.apiKey != "" {
+			req.Header.Set("Authorization", "Bearer "+p.apiKey)
+		}
+
+		return p.httpClient.Do(req)
 	}
 
-	req, err := http.NewRequestWithContext(ctx, "POST", p.apiBase+"/chat/completions", bytes.NewReader(jsonData))
-	if err != nil {
-		return nil, fmt.Errorf("failed to create request: %w", err)
-	}
-
-	req.Header.Set("Content-Type", "application/json")
-	if p.apiKey != "" {
-		req.Header.Set("Authorization", "Bearer "+p.apiKey)
-	}
-
-	resp, err := p.httpClient.Do(req)
+	resp, err := executeCall(len(tools) > 0)
 	if err != nil {
 		return nil, fmt.Errorf("failed to send request: %w", err)
+	}
+
+	// Retry without tools if rejected by provider (common for Ollama)
+	if resp.StatusCode == http.StatusBadRequest && len(tools) > 0 {
+		body, _ := io.ReadAll(io.LimitReader(resp.Body, 512))
+		resp.Body.Close()
+		bodyStr := string(body)
+		if strings.Contains(bodyStr, "does not support tools") || strings.Contains(bodyStr, "invalid parameter: tools") {
+			log.Printf("openai_compat: model %q does not support native tools, retrying without tools array (will fallback to text-based extraction)", model)
+			resp, err = executeCall(false)
+			if err != nil {
+				return nil, fmt.Errorf("failed to send retry request: %w", err)
+			}
+		} else {
+			// Not a tool error, return original error
+			return nil, fmt.Errorf(
+				"API request failed:\n  Status: %d\n  Body:   %s",
+				resp.StatusCode,
+				responsePreview(body, 128),
+			)
+		}
 	}
 	defer resp.Body.Close()
 
@@ -379,14 +414,26 @@ type openaiMessage struct {
 func serializeMessages(messages []Message) []any {
 	out := make([]any, 0, len(messages))
 	for _, m := range messages {
+		// Heal missing ToolCall IDs in Assistant messages
+		for i := range m.ToolCalls {
+			if m.ToolCalls[i].ID == "" {
+				m.ToolCalls[i].ID = fmt.Sprintf("call_fix_%d", i)
+			}
+		}
+
 		if len(m.Media) == 0 {
-			out = append(out, openaiMessage{
+			msg := openaiMessage{
 				Role:             m.Role,
 				Content:          m.Content,
 				ReasoningContent: m.ReasoningContent,
 				ToolCalls:        m.ToolCalls,
 				ToolCallID:       m.ToolCallID,
-			})
+			}
+			// Heal missing ToolCallID in Tool messages
+			if msg.Role == "tool" && msg.ToolCallID == "" {
+				msg.ToolCallID = "call_fix_0"
+			}
+			out = append(out, msg)
 			continue
 		}
 
@@ -440,7 +487,7 @@ func normalizeModel(model, apiBase string) string {
 	prefix := strings.ToLower(before)
 	switch prefix {
 	case "litellm", "moonshot", "nvidia", "groq", "ollama", "deepseek", "google",
-		"openrouter", "zhipu", "mistral", "vivgrid", "minimax":
+		"openrouter", "zhipu", "mistral", "vivgrid", "minimax", "gemini":
 		return after
 	default:
 		return model

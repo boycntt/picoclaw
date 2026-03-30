@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/sipeed/picoclaw/pkg/config"
+	"github.com/sipeed/picoclaw/pkg/logger"
 	"github.com/sipeed/picoclaw/pkg/providers"
 	"github.com/sipeed/picoclaw/pkg/routing"
 	"github.com/sipeed/picoclaw/pkg/session"
@@ -151,6 +152,15 @@ func NewAgentInstance(
 		Primary:   model,
 		Fallbacks: fallbacks,
 	}
+
+	effectiveDefaultProvider := defaults.Provider
+	if cfg != nil {
+		if mc, err := cfg.GetModelConfig(model); err == nil {
+			p, _ := providers.ExtractProtocol(mc.Model)
+			effectiveDefaultProvider = p
+		}
+	}
+
 	resolveFromModelList := func(raw string) (string, bool) {
 		ensureProtocol := func(model string) string {
 			model = strings.TrimSpace(model)
@@ -191,7 +201,22 @@ func NewAgentInstance(
 		return "", false
 	}
 
-	candidates := providers.ResolveCandidatesWithLookup(modelCfg, defaults.Provider, resolveFromModelList)
+	candidates := providers.ResolveCandidatesWithLookup(modelCfg, effectiveDefaultProvider, resolveFromModelList)
+
+	// NEW: Resolve specific provider for this agent's primary model if available in model_list
+	agentProvider := provider
+	if cfg != nil {
+		if mc, err := cfg.GetModelConfig(model); err == nil {
+			if p, _, err := providers.CreateProviderFromConfig(mc); err == nil {
+				agentProvider = p
+				logger.InfoCF("agent", "Resolved custom provider for agent", map[string]any{
+					"agent_id": agentID,
+					"model":    model,
+					"provider": effectiveDefaultProvider,
+				})
+			}
+		}
+	}
 
 	// Model routing setup: pre-resolve light model candidates at creation time
 	// to avoid repeated model_list lookups on every incoming message.
@@ -225,7 +250,7 @@ func NewAgentInstance(
 		ContextWindow:             maxTokens,
 		SummarizeMessageThreshold: summarizeMessageThreshold,
 		SummarizeTokenPercent:     summarizeTokenPercent,
-		Provider:                  provider,
+		Provider:                  agentProvider,
 		Sessions:                  sessionsManager,
 		ContextBuilder:            contextBuilder,
 		Tools:                     toolsRegistry,

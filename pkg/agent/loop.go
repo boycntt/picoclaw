@@ -1101,7 +1101,16 @@ func (al *AgentLoop) runLLMIteration(
 				"target_channel": al.targetReasoningChannelID(opts.Channel),
 				"channel":        opts.Channel,
 			})
-		// Check if no tool calls - then check reasoning content if any
+		// Check if no tool calls - try to extract from text for models that output JSON manually
+		if len(response.ToolCalls) == 0 && response.Content != "" {
+			extracted := providers.ExtractToolCallsFromText(response.Content)
+			if len(extracted) > 0 {
+				response.ToolCalls = extracted
+				response.Content = providers.StripToolCallsFromText(response.Content)
+			}
+		}
+
+		// Check if still no tool calls - then check reasoning content if any
 		if len(response.ToolCalls) == 0 {
 			finalContent = response.Content
 			if finalContent == "" && response.ReasoningContent != "" {

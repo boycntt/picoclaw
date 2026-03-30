@@ -1,0 +1,74 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "id": "1",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [
+        100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "async function getTradingViewData() {\n    const symbols = [\"FX_IDC:XAUUSD\", \"FX_IDC:XAGUSD\", \"FX_IDC:EURUSD\", \"FX_IDC:GBPUSD\"];\n    const response = await this.helpers.httpRequest({\n        url: \"https://scanner.tradingview.com/forex/scan\",\n        method: 'POST',\n        body: {\n            symbols: { tickers: symbols },\n            columns: [\"name\", \"close\", \"high\", \"low\", \"open\"]\n        }\n    });\n    \n    const result = {};\n    response.data.forEach(item => {\n        const name = item.s.split(':')[1];\n        result[name] = {\n            close: item.d[1],\n            high: item.d[2],\n            low: item.d[3],\n            open: item.d[4]\n        };\n    });\n    return result;\n}\n\nasync function getMacroNews() {\n    try {\n        const xmlText = await this.helpers.httpRequest({\n            url: \"https://www.forexfactory.com/ffcal_week_this.xml\",\n            method: 'GET'\n        });\n        const events = [];\n        const eventRegex = /<event>([\\s\\S]*?)<\\/event>/g;\n        let match;\n        while ((match = eventRegex.exec(xmlText)) !== null) {\n            const eventContent = match[1];\n            const impact = /<impact>(.*?)<\\/impact>/.exec(eventContent)?.[1];\n            const currency = /<currency>(.*?)<\\/currency>/.exec(eventContent)?.[1];\n            if (impact === \"High\" && [\"USD\", \"EUR\", \"GBP\"].includes(currency)) {\n                events.push({\n                    title: /<title>(.*?)<\\/title>/.exec(eventContent)?.[1],\n                    country: currency,\n                    impact: impact\n                });\n            }\n        }\n        return events.slice(0, 5);\n    } catch (e) {\n        return [];\n    }\n}\n\nconst prices = await getTradingViewData();\nconst xau = prices[\"XAUUSD\"];\nconst xag = prices[\"XAGUSD\"];\nconst eurusd = prices[\"EURUSD\"];\nconst gbpusd = prices[\"GBPUSD\"];\n\nconst report = {\n    timestamp: new Date().toLocaleString(),\n    prices: {\n        XAUUSD: xau ? xau.close.toFixed(2) : \"N/A\",\n        XAGUSD: xag ? xag.close.toFixed(2) : \"N/A\",\n        EURUSD: eurusd ? eurusd.close.toFixed(4) : \"N/A\",\n        GBPUSD: gbpusd ? gbpusd.close.toFixed(4) : \"N/A\"\n    },\n    macro: await getMacroNews()\n};\n\nreturn [{ json: report }];"
+      },
+      "id": "2",
+      "name": "Financial Analysis (TradingView)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [
+        400,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "1229422846",
+        "text": "=📊 **Bản tin Tài chính Cao cấp (TradingView)**\n\n💰 **Giá hiện tại:**\n- Vàng (XAU): {{ $json[\"prices\"][\"XAUUSD\"] }}\n- Bạc (XAG): {{ $json[\"prices\"][\"XAGUSD\"] }}\n- EUR/USD: {{ $json[\"prices\"][\"EURUSD\"] }}\n- GBP/USD: {{ $json[\"prices\"][\"GBPUSD\"] }}\n\n🌍 **Tin tức Vĩ mô:**\n{{ $json[\"macro\"].length > 0 ? $json[\"macro\"].map(m => `- ${m.title} (${m.country})`).join('\\n') : 'Không có tin tức vĩ mô quan trọng' }}\n\n⏰ *Cập nhật từ TradingView lúc: {{ $json[\"timestamp\"] }}*"
+      },
+      "id": "3",
+      "name": "Telegram Bot (Optional)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        700,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Financial Analysis (TradingView)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Financial Analysis (TradingView)": {
+      "main": [
+        [
+          {
+            "node": "Telegram Bot (Optional)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
